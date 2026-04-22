@@ -70,3 +70,24 @@ Commands:
 - `flutter test test/sync/sync_service_test.dart`
 
 Observed: exit code `0` (re-run confirmation after implementation).
+
+## Task 5 RED
+Command:
+`flutter test test/call/incoming_call_controller_test.dart`
+
+Observed failure:
+- `lib/src/call/incoming_call_controller.dart` not found.
+- `lib/src/notification/notification_service.dart` not found.
+- `IncomingCallController` unresolved.
+
+## Task 5 GREEN
+Command:
+`flutter test test/call/incoming_call_controller_test.dart`
+
+Observed: `All tests passed!`
+
+## Task 5 Verification
+Command:
+`flutter test test/smoke_test.dart`
+
+Observed: `All tests passed!`
