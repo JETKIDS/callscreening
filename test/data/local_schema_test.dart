@@ -61,7 +61,7 @@ Future<void> main() async {
     'incoming_number_raw',
     'incoming_number_normalized',
     'match_type',
-    'matched_customer_ids_json',
+    'matched_customer_ids',
     'created_at',
   };
   if (!callLogsColumns.containsAll(expectedCallLogsColumns)) {

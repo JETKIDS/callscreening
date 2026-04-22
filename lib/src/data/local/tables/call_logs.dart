@@ -10,7 +10,7 @@ class CallLogsTable extends LocalTableDefinition {
         LocalColumnDefinition(name: 'incoming_number_raw', type: 'text'),
         LocalColumnDefinition(name: 'incoming_number_normalized', type: 'text', nullable: true),
         LocalColumnDefinition(name: 'match_type', type: 'text'),
-        LocalColumnDefinition(name: 'matched_customer_ids_json', type: 'text'),
+        LocalColumnDefinition(name: 'matched_customer_ids', type: 'json'),
         LocalColumnDefinition(name: 'created_at', type: 'datetime'),
       ];
 }
