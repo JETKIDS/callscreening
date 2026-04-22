@@ -20,22 +20,31 @@ typedef FetchCustomersDelta = Future<List<SyncCustomerDto>> Function({
 });
 
 class SupabaseSyncClient {
-  const SupabaseSyncClient({FetchCustomersDelta? fetcher})
-      : _fetcher = fetcher ?? _defaultFetcher;
+  SupabaseSyncClient({
+    FetchCustomersDelta? fetcher,
+    List<SyncCustomerDto>? seedData,
+  })  : _fetcher = fetcher,
+        _seedData = seedData ?? const [];
 
-  final FetchCustomersDelta _fetcher;
+  final FetchCustomersDelta? _fetcher;
+  final List<SyncCustomerDto> _seedData;
 
   Future<List<SyncCustomerDto>> fetchCustomersDelta({
     required String tenantId,
     required DateTime? since,
-  }) {
-    return _fetcher(tenantId: tenantId, since: since);
-  }
-
-  static Future<List<SyncCustomerDto>> _defaultFetcher({
-    required String tenantId,
-    required DateTime? since,
   }) async {
-    return const [];
+    if (_fetcher != null) {
+      return _fetcher!(tenantId: tenantId, since: since);
+    }
+
+    return _seedData.where((customer) {
+      if (customer.tenantId != tenantId) {
+        return false;
+      }
+      if (since == null) {
+        return true;
+      }
+      return customer.updatedAt.isAfter(since);
+    }).toList();
   }
 }

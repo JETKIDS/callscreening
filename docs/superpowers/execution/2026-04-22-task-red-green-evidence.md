@@ -52,7 +52,7 @@ Observed: both commands exit code `0`.
 
 ## Task 4 RED
 Command:
-`dart.exe test/sync/sync_service_test.dart`
+`flutter test test/sync/sync_service_test.dart`
 
 Observed failure:
 - `lib/src/sync/sync_service.dart` not found.
@@ -61,12 +61,12 @@ Observed failure:
 
 ## Task 4 GREEN
 Command:
-`dart.exe test/sync/sync_service_test.dart`
+`flutter test test/sync/sync_service_test.dart`
 
 Observed: exit code `0`.
 
 ## Task 4 Verification
 Commands:
-- `dart.exe test/sync/sync_service_test.dart`
+- `flutter test test/sync/sync_service_test.dart`
 
 Observed: exit code `0` (re-run confirmation after implementation).
