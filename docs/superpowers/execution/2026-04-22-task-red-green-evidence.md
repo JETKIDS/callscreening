@@ -91,3 +91,13 @@ Command:
 `flutter test test/smoke_test.dart`
 
 Observed: `All tests passed!`
+
+## Task 6 RED Attempt
+Command:
+`flutter test test/logging/call_log_repository_test.dart`
+
+Observed failure:
+`flutter: The term 'flutter' is not recognized as a name of a cmdlet, function, script file, or executable program.`
+
+## Task 6 GREEN Status
+Attempted but blocked in this environment because the Flutter SDK is not available on PATH and no local `flutter` executable was discoverable from the workspace.
