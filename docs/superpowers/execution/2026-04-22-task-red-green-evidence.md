@@ -117,3 +117,22 @@ Commands:
 Observed:
 - All listed tests passed.
 - `flutter analyze lib test` => `No issues found!`
+
+## Task 7 RED
+Command:
+`flutter test test/call/incoming_call_controller_test.dart`
+
+Observed failure:
+- `incoming_call_controller.dart` / `notification_service.dart` 未生成時に unresolved で失敗。
+
+## Task 7 GREEN
+Command:
+`flutter test test/call/incoming_call_use_case_test.dart test/call/incoming_call_controller_test.dart test/smoke_test.dart`
+
+Observed: `All tests passed!`
+
+## Task 7 Verification
+Command:
+`flutter analyze lib test`
+
+Observed: `No issues found!`

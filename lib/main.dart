@@ -1,4 +1,14 @@
 import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'src/call/call_event_channel.dart';
+import 'src/call/customer_directory.dart';
+import 'src/call/incoming_call_controller.dart';
+import 'src/call/incoming_call_use_case.dart';
+import 'src/config/tenant_config_repository.dart';
+import 'src/data/local/app_database.dart';
+import 'src/logging/call_log_repository.dart';
+import 'src/notification/console_notification_service.dart';
 import 'src/ui/candidate_list_screen.dart';
 
 void main() {
@@ -11,6 +21,7 @@ class CallScreeningApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      home: const _AppBootstrap(),
       routes: {
         '/candidates': (context) {
           final args =
@@ -19,10 +30,57 @@ class CallScreeningApp extends StatelessWidget {
           return CandidateListScreen(names: args);
         },
       },
-      home: const Scaffold(
-        body: Center(
-          child: Text('Call Screening Setup'),
-        ),
+    );
+  }
+}
+
+class _AppBootstrap extends StatefulWidget {
+  const _AppBootstrap();
+
+  @override
+  State<_AppBootstrap> createState() => _AppBootstrapState();
+}
+
+class _AppBootstrapState extends State<_AppBootstrap> {
+  StreamSubscription<String>? _incomingSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _startIncomingCallBridge();
+  }
+
+  Future<void> _startIncomingCallBridge() async {
+    final database = AppDatabase();
+    final tenantRepository = TenantConfigRepository(database: database);
+    final notificationService = ConsoleNotificationService();
+    final logRepository = CallLogRepository();
+    final controller = IncomingCallController(
+      notificationService: notificationService,
+      callLogRepository: logRepository,
+    );
+    final useCase = IncomingCallUseCase(
+      tenantConfigRepository: tenantRepository,
+      customerDirectory: EmptyCustomerDirectory(),
+      incomingCallController: controller,
+    );
+
+    _incomingSubscription = CallEventChannel()
+        .incomingCalls()
+        .listen(useCase.processIncomingNumber);
+  }
+
+  @override
+  void dispose() {
+    _incomingSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Text('Call Screening Setup'),
       ),
     );
   }
