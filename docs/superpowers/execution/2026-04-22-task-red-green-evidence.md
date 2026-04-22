@@ -33,3 +33,19 @@ Commands:
 - `dart.exe test/data/local_schema_test.dart`
 
 Observed: both commands exit code `0`.
+
+## Task 3 RED
+Commands:
+- `dart.exe test/match/phone_normalizer_test.dart`
+- `dart.exe test/match/match_engine_test.dart`
+
+Observed failure:
+- `lib/src/match/phone_normalizer.dart` not found.
+- `lib/src/match/match_engine.dart` not found.
+
+## Task 3 GREEN
+Commands:
+- `dart.exe test/match/phone_normalizer_test.dart`
+- `dart.exe test/match/match_engine_test.dart`
+
+Observed: both commands exit code `0`.
