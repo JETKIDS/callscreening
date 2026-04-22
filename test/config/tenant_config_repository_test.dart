@@ -1,5 +1,5 @@
-import '../../lib/src/config/tenant_config_repository.dart';
-import '../../lib/src/data/local/app_database.dart';
+import 'package:call_screening_service/src/config/tenant_config_repository.dart';
+import 'package:call_screening_service/src/data/local/app_database.dart';
 
 Future<void> main() async {
   final database = AppDatabase();

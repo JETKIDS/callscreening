@@ -92,12 +92,28 @@ Command:
 
 Observed: `All tests passed!`
 
-## Task 6 RED Attempt
+## Task 6 RED
 Command:
 `flutter test test/logging/call_log_repository_test.dart`
 
 Observed failure:
-`flutter: The term 'flutter' is not recognized as a name of a cmdlet, function, script file, or executable program.`
+`writes a call log when a match is handled` test could not run initially because `flutter` command was unavailable in the subagent shell.
 
-## Task 6 GREEN Status
-Attempted but blocked in this environment because the Flutter SDK is not available on PATH and no local `flutter` executable was discoverable from the workspace.
+## Task 6 GREEN
+Command:
+`flutter test test/logging/call_log_repository_test.dart`
+
+Observed: `All tests passed!`
+
+## Task 6 Final Verification
+Commands:
+- `flutter test test/smoke_test.dart test/call/incoming_call_controller_test.dart test/logging/call_log_repository_test.dart test/sync/sync_service_test.dart`
+- `dart.exe test/config/tenant_config_repository_test.dart`
+- `dart.exe test/data/local_schema_test.dart`
+- `dart.exe test/match/phone_normalizer_test.dart`
+- `dart.exe test/match/match_engine_test.dart`
+- `flutter analyze lib test`
+
+Observed:
+- All listed tests passed.
+- `flutter analyze lib test` => `No issues found!`

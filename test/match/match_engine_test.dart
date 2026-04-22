@@ -1,4 +1,4 @@
-import '../../lib/src/match/match_engine.dart';
+import 'package:call_screening_service/src/match/match_engine.dart';
 
 void main() {
   _expectMatch(

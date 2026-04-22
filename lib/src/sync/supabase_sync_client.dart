@@ -33,8 +33,9 @@ class SupabaseSyncClient {
     required String tenantId,
     required DateTime? since,
   }) async {
-    if (_fetcher != null) {
-      return _fetcher!(tenantId: tenantId, since: since);
+    final fetcher = _fetcher;
+    if (fetcher != null) {
+      return fetcher(tenantId: tenantId, since: since);
     }
 
     return _seedData.where((customer) {

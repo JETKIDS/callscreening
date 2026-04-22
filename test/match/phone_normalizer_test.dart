@@ -1,4 +1,4 @@
-import '../../lib/src/match/phone_normalizer.dart';
+import 'package:call_screening_service/src/match/phone_normalizer.dart';
 
 void main() {
   _expectEqual(

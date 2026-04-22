@@ -1,4 +1,4 @@
-import '../../lib/src/data/local/app_database.dart';
+import 'package:call_screening_service/src/data/local/app_database.dart';
 
 Future<void> main() async {
   final database = AppDatabase();
