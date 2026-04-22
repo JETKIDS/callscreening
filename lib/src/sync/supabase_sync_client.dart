@@ -1,41 +1,41 @@
-class SyncDeltaRequest {
-  const SyncDeltaRequest({
+class SyncCustomerDto {
+  const SyncCustomerDto({
+    required this.id,
     required this.tenantId,
-    this.since,
+    required this.customerName,
+    required this.phone,
+    required this.updatedAt,
   });
 
+  final String id;
   final String tenantId;
-  final DateTime? since;
+  final String customerName;
+  final String? phone;
+  final DateTime updatedAt;
 }
 
-class SyncDeltaResponse {
-  const SyncDeltaResponse({
-    required this.tenantId,
-    required this.changes,
-  });
+typedef FetchCustomersDelta = Future<List<SyncCustomerDto>> Function({
+  required String tenantId,
+  required DateTime? since,
+});
 
-  final String tenantId;
-  final List<Object?> changes;
-}
-
-abstract class SyncClient {
-  Future<SyncDeltaResponse> fetchDelta(SyncDeltaRequest request);
-}
-
-typedef SyncDeltaFetcher = Future<SyncDeltaResponse> Function(SyncDeltaRequest request);
-
-class SupabaseSyncClient implements SyncClient {
-  const SupabaseSyncClient({SyncDeltaFetcher? fetcher})
+class SupabaseSyncClient {
+  const SupabaseSyncClient({FetchCustomersDelta? fetcher})
       : _fetcher = fetcher ?? _defaultFetcher;
 
-  final SyncDeltaFetcher _fetcher;
+  final FetchCustomersDelta _fetcher;
 
-  @override
-  Future<SyncDeltaResponse> fetchDelta(SyncDeltaRequest request) {
-    return _fetcher(request);
+  Future<List<SyncCustomerDto>> fetchCustomersDelta({
+    required String tenantId,
+    required DateTime? since,
+  }) {
+    return _fetcher(tenantId: tenantId, since: since);
   }
 
-  static Future<SyncDeltaResponse> _defaultFetcher(SyncDeltaRequest request) async {
-    return SyncDeltaResponse(tenantId: request.tenantId, changes: const []);
+  static Future<List<SyncCustomerDto>> _defaultFetcher({
+    required String tenantId,
+    required DateTime? since,
+  }) async {
+    return const [];
   }
 }

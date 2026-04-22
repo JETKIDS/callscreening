@@ -1,40 +1,50 @@
 import '../../lib/src/sync/sync_service.dart';
 import '../../lib/src/sync/supabase_sync_client.dart';
 
-class _FakeSyncClient implements SyncClient {
-  SyncDeltaRequest? lastRequest;
+class _RecordingSyncClient extends SupabaseSyncClient {
+  _RecordingSyncClient() : super(fetcher: _fetcher);
 
-  @override
-  Future<SyncDeltaResponse> fetchDelta(SyncDeltaRequest request) async {
-    lastRequest = request;
-    return const SyncDeltaResponse(tenantId: 'tenant-123', changes: []);
+  static String? lastTenantId;
+  static DateTime? lastSince;
+
+  static Future<List<SyncCustomerDto>> _fetcher({
+    required String tenantId,
+    required DateTime? since,
+  }) async {
+    lastTenantId = tenantId;
+    lastSince = since;
+    return [
+      SyncCustomerDto(
+        id: '1',
+        tenantId: tenantId,
+        customerName: 'Sample Customer',
+        phone: '09012345678',
+        updatedAt: DateTime.utc(2026, 4, 22, 10, 30),
+      ),
+    ];
   }
 }
 
 Future<void> main() async {
-  final client = _FakeSyncClient();
+  final client = _RecordingSyncClient();
   final service = SyncService(client: client);
   final since = DateTime.utc(2026, 4, 22, 10, 30);
 
-  final response = await service.fetchTenantDelta(
-    tenantId: 'tenant-123',
-    since: since,
-  );
-
-  final request = client.lastRequest;
-  if (request == null) {
-    throw StateError('Expected the sync client to receive a delta request.');
+  final response = await service.sync('tenant-123', since);
+  if (_RecordingSyncClient.lastTenantId != 'tenant-123') {
+    throw StateError(
+      'Expected tenant-123, got ${_RecordingSyncClient.lastTenantId}',
+    );
   }
-
-  if (request.tenantId != 'tenant-123') {
-    throw StateError('Expected tenant-123, got ${request.tenantId}');
+  if (_RecordingSyncClient.lastSince != since) {
+    throw StateError('Expected $since, got ${_RecordingSyncClient.lastSince}');
   }
-
-  if (request.since != since) {
-    throw StateError('Expected $since, got ${request.since}');
+  if (response.length != 1) {
+    throw StateError('Expected one row, got ${response.length}');
   }
-
-  if (response.tenantId != 'tenant-123') {
-    throw StateError('Expected tenant-123, got ${response.tenantId}');
+  if (response.first.tenantId != 'tenant-123') {
+    throw StateError(
+      'Expected tenant-123 row, got ${response.first.tenantId}',
+    );
   }
 }

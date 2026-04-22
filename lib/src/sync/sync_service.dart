@@ -1,19 +1,11 @@
 import 'supabase_sync_client.dart';
 
 class SyncService {
-  SyncService({required SyncClient client}) : _client = client;
+  SyncService({required SupabaseSyncClient client}) : _client = client;
 
-  final SyncClient _client;
+  final SupabaseSyncClient _client;
 
-  Future<SyncDeltaResponse> fetchTenantDelta({
-    required String tenantId,
-    DateTime? since,
-  }) {
-    return _client.fetchDelta(
-      SyncDeltaRequest(
-        tenantId: tenantId,
-        since: since,
-      ),
-    );
+  Future<List<SyncCustomerDto>> sync(String tenantId, DateTime? since) {
+    return _client.fetchCustomersDelta(tenantId: tenantId, since: since);
   }
 }

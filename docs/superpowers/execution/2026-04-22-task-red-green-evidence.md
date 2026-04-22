@@ -67,7 +67,6 @@ Observed: exit code `0`.
 
 ## Task 4 Verification
 Commands:
-- `dart.exe test/config/tenant_config_repository_test.dart`
-- `dart.exe test/data/local_schema_test.dart`
+- `dart.exe test/sync/sync_service_test.dart`
 
-Observed: both commands exit code `0`.
+Observed: exit code `0` (re-run confirmation after implementation).
