@@ -47,3 +47,5 @@ app.*.map.json
 # Local toolchain artifacts
 /flutter/
 /flutter_windows.zip
+/.flutter_appdata/
+/.localappdata/

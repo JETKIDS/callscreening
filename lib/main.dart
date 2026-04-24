@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'dart:io';
 
 import 'src/call/call_event_channel.dart';
 import 'src/call/customer_directory.dart';
@@ -9,9 +10,14 @@ import 'src/config/tenant_config_repository.dart';
 import 'src/data/local/app_database.dart';
 import 'src/logging/call_log_repository.dart';
 import 'src/notification/console_notification_service.dart';
+import 'src/notification/local_notification_service.dart';
+import 'src/notification/notification_service.dart';
 import 'src/ui/candidate_list_screen.dart';
 
-void main() {
+const _defaultTenantId = String.fromEnvironment('TENANT_ID', defaultValue: '');
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const CallScreeningApp());
 }
 
@@ -26,7 +32,7 @@ class CallScreeningApp extends StatelessWidget {
         '/candidates': (context) {
           final args =
               ModalRoute.of(context)?.settings.arguments as List<String>? ??
-                  const <String>[];
+              const <String>[];
           return CandidateListScreen(names: args);
         },
       },
@@ -53,7 +59,16 @@ class _AppBootstrapState extends State<_AppBootstrap> {
   Future<void> _startIncomingCallBridge() async {
     final database = AppDatabase();
     final tenantRepository = TenantConfigRepository(database: database);
-    final notificationService = ConsoleNotificationService();
+    final savedTenantId = await tenantRepository.getTenantId();
+    if ((savedTenantId == null || savedTenantId.isEmpty) &&
+        _defaultTenantId.isNotEmpty) {
+      await tenantRepository.saveTenantId(_defaultTenantId);
+    }
+
+    final NotificationService notificationService =
+        Platform.isAndroid
+            ? await LocalNotificationService.create()
+            : ConsoleNotificationService();
     final logRepository = CallLogRepository();
     final controller = IncomingCallController(
       notificationService: notificationService,
@@ -65,9 +80,9 @@ class _AppBootstrapState extends State<_AppBootstrap> {
       incomingCallController: controller,
     );
 
-    _incomingSubscription = CallEventChannel()
-        .incomingCalls()
-        .listen(useCase.processIncomingNumber);
+    _incomingSubscription = CallEventChannel().incomingCalls().listen(
+      useCase.processIncomingNumber,
+    );
   }
 
   @override
@@ -78,10 +93,6 @@ class _AppBootstrapState extends State<_AppBootstrap> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Call Screening Setup'),
-      ),
-    );
+    return const Scaffold(body: Center(child: Text('Call Screening Setup')));
   }
 }
